@@ -20,13 +20,20 @@
 <body>
 <svg class="scene" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice">
 <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17595b"/><stop offset="1" stop-color="#0d3b40"/></linearGradient></defs>
-<circle cx="760" cy="500" r="118" fill="#ff8a5c"/>
-<path d="M0 560C120 500 190 470 300 520C400 440 480 430 590 520C700 470 800 520 900 500C1010 410 1110 430 1190 500C1290 460 1370 490 1440 520V900H0Z" fill="#8fc3bd"/>
+<g class="cloud c1" fill="#fff" opacity=".55"><path d="M0 40a22 22 0 0 1 24-22 34 34 0 0 1 64-6 28 28 0 0 1 42 18 16 16 0 0 1 2 32H20A22 22 0 0 1 0 40z"/></g>
+<g class="cloud c2" fill="#fff" opacity=".4"><path d="M0 40a22 22 0 0 1 24-22 34 34 0 0 1 64-6 28 28 0 0 1 42 18 16 16 0 0 1 2 32H20A22 22 0 0 1 0 40z"/></g>
+<g style="--d:.25"><circle class="up sun" cx="760" cy="500" r="118" fill="#ff8a5c"/></g>
+<g style="--d:.5"><g class="up l1">
+<path d="M0 560C120 500 190 470 300 520C400 440 480 430 590 520C700 470 800 520 900 500C1010 410 1110 430 1190 500C1290 460 1370 490 1440 520V900H0Z" fill="#8fc3bd"/></g></g>
+<g style="--d:.8"><g class="up l2">
 <path d="M0 640C160 560 300 600 430 630C600 560 760 640 900 610C1060 540 1240 580 1440 640V900H0Z" fill="#3f8f8b"/>
-<path d="M900 610C1060 540 1240 580 1440 640V900H1040C1120 760 1000 690 900 610Z" fill="#34807d"/>
-<path d="M0 740C220 650 420 690 640 730C880 770 1120 660 1440 720V900H0Z" fill="url(#n)"/>
-<path d="M560 900C620 840 860 830 830 775C800 725 600 735 640 690C675 655 790 665 770 628C757 604 700 604 712 578L722 578C716 600 780 600 794 630C812 672 712 668 690 700C665 738 900 716 920 775C940 838 800 850 780 900Z" fill="#ffd98a"/>
-<path d="M214 742v-46M196 706l18-34 18 34zM184 726l30-40 30 40zM284 730v-36M270 716l14-34 14 34zM1190 724v-50M1170 690l20-40 20 40zM1160 712l30-44 30 44zM1262 720v-38M1246 706l16-36 16 36z" fill="#0d3b40" stroke="#0d3b40" stroke-width="5" stroke-linejoin="round"/>
+<path d="M900 610C1060 540 1240 580 1440 640V900H1040C1120 760 1000 690 900 610Z" fill="#34807d"/></g></g>
+<g style="--d:1.2"><g class="up l3">
+<path d="M0 740C220 650 420 690 640 730C880 770 1120 660 1440 720V900H0Z" fill="url(#n)"/></g></g>
+<g style="--d:1"><g class="trail">
+<path d="M560 900C620 840 860 830 830 775C800 725 600 735 640 690C675 655 790 665 770 628C757 604 700 604 712 578L722 578C716 600 780 600 794 630C812 672 712 668 690 700C665 738 900 716 920 775C940 838 800 850 780 900Z" fill="#ffd98a"/></g></g>
+<g style="--d:1.2"><g class="up l3">
+<path d="M214 742v-46M196 706l18-34 18 34zM184 726l30-40 30 40zM284 730v-36M270 716l14-34 14 34zM1190 724v-50M1170 690l20-40 20 40zM1160 712l30-44 30 44zM1262 720v-38M1246 706l16-36 16 36z" fill="#0d3b40" stroke="#0d3b40" stroke-width="5" stroke-linejoin="round"/></g></g>
 </svg>
 
 <header class="top"><a class="pill" href="#home">Deepak Rathi</a><span class="pill" id="clock"></span></header>
@@ -41,7 +48,7 @@
     <h2>What we've built so far</h2>
     <div class="apps" id="apps"></div>
     <div class="widgets">
-      <a class="widget big" href="#app-saver"><b>100K+</b>downloads of App Saver on Google Play</a>
+      <a class="widget big" href="#app-saver"><b data-up="100">100K+</b>downloads of App Saver on Google Play</a>
       <button class="widget bead" data-tap><svg aria-hidden="true" viewBox="0 0 100 100"><g id="beads"></g><text x="50" y="60" text-anchor="middle" font-size="29" font-weight="800" fill="#0c2f33" data-count>0</text></svg>Tap to count</button>
     </div>
   </div>
@@ -107,7 +114,7 @@
 
 <div id="app-windows"></div>
 
-<nav class="dock" aria-label="Sections">
+<nav class="dock" aria-label="Sections"><i class="blob" aria-hidden="true"></i>
   <a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg>Home</a>
   <a href="#services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>Services</a>
   <a href="#journal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h13v16H6zM10 9h5M10 13h5"/></svg>Journal</a>
