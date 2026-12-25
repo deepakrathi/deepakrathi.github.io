@@ -26,7 +26,7 @@
 
   // ---------- phone screens ----------
   const mala = (title, colour, bg) => `<div class="phone" style="--a:${colour};background:${bg}"><h3>${title}</h3><div class="mala"><div><b data-count>0</b>of 108</div><div class="meter"><i data-meter></i></div><button class="tap" data-tap>Tap</button></div></div>`;
-  const rows = [["Maps", 4, "#3f9e4d"], ["Notes", 1, "#f4c731"], ["Music", 5, "#dc3f38"], ["Weather", 3, "#3b7fe0"], ["Camera", 4, "#8a6fd1"], ["Recipes", 2, "#e58a3a"]];
+  const rows = [["Maps", "#3f9e4d"], ["Notes", "#f4c731"], ["Music", "#dc3f38"], ["Weather", "#3b7fe0"], ["Camera", "#8a6fd1"], ["Recipes", "#e58a3a"]];
   const parts = [["Base app", "base-master.apk"], ["Processor", "arm64-v8a"], ["Screen", "xxhdpi"], ["Language", "English"]];
   const board = () => {
     let grid = "";
@@ -37,7 +37,7 @@
     return `<svg class="board" role="img" aria-label="Ludo board" viewBox="0 0 150 150"><path d="M0 0h60v60H0z" fill="${r}"/><path d="M90 0h60v60H90z" fill="${g}"/><path d="M0 90h60v60H0z" fill="${b}"/><path d="M90 90h60v60H90z" fill="${y}"/><path d="M12 12h36v36H12zM102 12h36v36h-36zM12 102h36v36H12zM102 102h36v36h-36z" fill="#fff"/><path d="M10 70h50v10H10zM10 60h10v10H10z" fill="${r}"/><path d="M70 10h10v50H70zM80 10h10v10H80z" fill="${g}"/><path d="M70 90h10v50H70zM60 130h10v10H60z" fill="${b}"/><path d="M90 70h50v10H90zM130 80h10v10h-10z" fill="${y}"/><path d="${grid}" stroke="#aeb9ba" stroke-width=".7"/><path d="M60 60l15 15-15 15z" fill="${r}"/><path d="M60 60l15 15 15-15z" fill="${g}"/><path d="M60 90l15-15 15 15z" fill="${b}"/><path d="M90 60L75 75l15 15z" fill="${y}"/>${dots(22, 22, r, 3)}<circle cx="45" cy="65" r="4.3" fill="${r}" stroke="#fff" stroke-width="1.2"/>${dots(112, 22, g)}${dots(22, 112, b)}${dots(112, 112, y)}</svg>`;
   };
   const screens = {
-    saver: () => `<div class="phone dark-ui"><h3>Installed apps</h3>${rows.map(([n, p, c]) => `<div class="item"><i style="background:${c}"></i><span>${n}<small>${p} part${p > 1 ? "s" : ""}</small></span></div>`).join("")}</div>`,
+    saver: () => `<div class="phone dark-ui"><h3>Installed apps</h3>${rows.map(([n, c]) => `<div class="item"><i style="background:${c}"></i><span>${n}<small>Ready to back up</small></span></div>`).join("")}</div>`,
     aab: () => `<div class="phone green-ui"><h3>Ready to install</h3>${parts.map(([n, s]) => `<div class="part">${n}<small>${s}</small></div>`).join("")}<div class="fake">Install</div></div>`,
     ludo: () => `<div class="phone ludo-ui"><h3>Your turn</h3>${board()}<button class="roll" data-roll><svg aria-hidden="true" viewBox="0 0 60 60" width="74" height="74"><rect x="2" y="2" width="56" height="56" rx="14" fill="#fff"/><path data-pips stroke="#15181f" stroke-width="10" stroke-linecap="round"/></svg><span data-said aria-live="polite">Tap to roll</span></button></div>`,
     mala: () => mala("Radha", "#3157e8", "#fbf7ff"),

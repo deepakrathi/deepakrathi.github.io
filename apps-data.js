@@ -19,7 +19,7 @@ const APPS = [
     stat: "100K+ downloads on Google Play",
     tagline: "Back up any app on your phone, then reinstall it later, even if it leaves the Play Store.",
     points: [
-      "Saves every part of modern split apps, so restores work",
+      "One-tap backup, with a guided restore when you need it",
       "No internet and no root needed",
       "Share a saved APK to another phone or computer",
       "Backups are ordinary files you can move anywhere"
