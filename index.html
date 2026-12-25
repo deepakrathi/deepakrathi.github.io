@@ -87,15 +87,6 @@
 }</code></pre>
     <p>Here, <code>getCredential</code> is your own small function that builds the request. If the second try fails too, check that the phone has a Google account and that you're passing the web client ID, not the Android one.</p>
   </div></details>
-  <details class="post"><summary><div><h3>Why a copied APK says "App not installed"</h3><p>Modern apps come in several parts, and you need all of them.</p></div></summary><div class="text">
-    <p>You copy an app's APK from one phone to another, tap it, and Android says "App not installed". Often the file isn't damaged. It's incomplete.</p>
-    <p>Most apps are now published as app bundles. Google Play builds a set of files for each phone: a base APK, plus splits for its processor, screen and language. Copy only the base and Android refuses it, because the parts it depends on are missing.</p>
-    <p>You can see the full set over USB:</p>
-    <pre><code>adb shell pm path com.example.app</code></pre>
-    <p>If that prints more than one path, you need every file, installed together:</p>
-    <pre><code>adb install-multiple base.apk split_config.arm64_v8a.apk split_config.xxhdpi.apk</code></pre>
-    <p>This is the problem <a href="#app-saver">App Saver</a> handles on the phone itself. It saves every part and reinstalls them as one set.</p>
-  </div></details>
 </div></section>
 
 <section class="win" id="about" aria-labelledby="t-about"><div class="bar"><span>About</span></div><div class="body pad">
