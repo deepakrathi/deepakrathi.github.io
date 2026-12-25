@@ -1,5 +1,5 @@
 /* Privacy, data deletion and 404 pages. The home page uses site.css. */
-@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--text:#0c2f33;--text-faint:#42605f;--line:#dfe8e8;--accent:#0b5a5e;--red:#c93f20}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.6 Onest,system-ui,sans-serif;color:var(--text);background:#fff}

@@ -1,5 +1,5 @@
 /* Home page. The privacy and data deletion pages use style.css. */
-@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--ink:#0c2f33;--deep:#0d3b40;--red:#c93f20;--line:#dfe8e8;--soft:#42605f;--sun:#ffd98a;--peach:#ffd3c4}
 *{box-sizing:border-box;min-width:0}
 html{margin:0;background:#0d3b40}
