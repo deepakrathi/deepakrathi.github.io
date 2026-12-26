@@ -37,12 +37,12 @@ const APPS = [
     id: "whisperfree",
     name: "whisperFree",
     shortName: "whisperFree",
-    stat: "Free and open source, for Mac",
+    stat: "Free and open source, for macOS 14.6 or later",
     tagline: "Dictation for your Mac. Hold fn, speak, and let go. Your words appear at your cursor.",
     points: [
-      "Your voice is turned into text on your Mac, not in the cloud",
-      "No account, and no internet needed to dictate",
+      "Turns speech into text on your Mac, with no account or internet needed",
       "Types into the app you're already using",
+      "Say \"Jarvis\" to open apps, websites and folders",
       "Made for English speech"
     ],
     note: "The first time you open it, macOS will ask you to allow it in System Settings > Privacy & Security, because Apple hasn't notarized it yet.",
