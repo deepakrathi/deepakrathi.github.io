@@ -8,7 +8,6 @@
   // Runs an animation, unless the visitor asked for reduced motion.
   const move = (el, frames, opts) => (el && el.animate && !calm.matches ? el.animate(frames, opts) : null);
   const buzz = (ms) => { if (!calm.matches && navigator.vibrate) navigator.vibrate(ms); };
-  const PLAY = "https://play.google.com/store/apps/developer?id=Android+Trail";
 
   // Simple drawn icons, shown only if the real one from Google Play can't load.
   const petals = Array.from({ length: 8 }, (_, i) => {
@@ -20,7 +19,8 @@
     aab: ["#14232c", "#8fe3ae", "M12 23a12 12 0 0 1 24 0v15H12zM16 8l3 5M32 8l-3 5M24 20v12M19 27.500l5 5 5-5"],
     ludo: ["#dc3f38", "#fff", "M24 9a7 7 0 1 1-.1 0zM19 23h10l5 15H14z", "#fff"],
     mala: ["#fff", "#3157e8", petals],
-    "mala-pro": ["#fff6ec", "#c4501f", petals]
+    "mala-pro": ["#fff6ec", "#c4501f", petals],
+    whisper: ["#5262f0", "#fff", "M8 22v4M14 18v12M20 12v24M26 17v14M32 12v24M38 19v10"]
   };
   const spare = (a) => {
     const d = drawn[a.demo];
@@ -45,18 +45,18 @@
     aab: () => `<div class="phone green-ui"><h3>Ready to install</h3>${parts.map(([n, s]) => `<div class="part">${n}<small>${s}</small></div>`).join("")}<div class="fake">Install</div></div>`,
     ludo: () => `<div class="phone ludo-ui"><h3>Your turn</h3>${board()}<button class="roll" data-roll><svg aria-hidden="true" viewBox="0 0 60 60" width="74" height="74"><rect x="2" y="2" width="56" height="56" rx="14" fill="#fff"/><path data-pips stroke="#15181f" stroke-width="10" stroke-linecap="round"/></svg><span data-said aria-live="polite">Tap to roll</span></button></div>`,
     mala: () => mala("Radha", "#3157e8", "#fbf7ff"),
+    whisper: () => `<div class="mac"><div class="lights"><i></i><i></i><i></i><span>Notes</span></div><div class="note"><span data-typed></span><i class="caret"></i></div><div class="talk"><button class="fn" data-fn aria-label="Hold the fn key to try the dictation demo"><b>fn</b><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 5 6 13 0 18M12 3c-6 5-6 13 0 18"/></svg></button><div class="wave" aria-hidden="true">${"<i></i>".repeat(11)}</div></div><p data-hint>Hold the fn key to see a demo</p></div>`,
     "mala-pro": () => mala("Gayatri Mantra", "#c4501f", "#fff8f1")
   };
   const screen = (a) => screens[a.demo] ? screens[a.demo]()
     : a.screenshots && a.screenshots.length ? `<div class="phone"><img src="${esc(a.screenshots[0])}" alt="${esc(a.name)} screenshot" loading="lazy"></div>` : icon(a);
 
   // ---------- build the page ----------
-  $("#apps").innerHTML = APPS.map((a, i) => `<a href="#${esc(a.id)}" style="--i:${i}">${icon(a)}${esc(a.shortName || a.name)}</a>`).join("") +
-    `<a href="${PLAY}" style="--i:${APPS.length}"><span class="icon" style="background:#0d6468" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 12l20 12-20 12z" fill="#ffc145" stroke="#ffc145" stroke-width="3" stroke-linejoin="round"/></svg></span>Google Play</a>`;
+  $("#apps").innerHTML = APPS.map((a, i) => `<a href="#${esc(a.id)}" style="--i:${i}">${icon(a)}${esc(a.shortName || a.name)}</a>`).join("");
   $("#app-windows").innerHTML = APPS.map((a) => `<section class="win" id="${esc(a.id)}" aria-labelledby="t-${esc(a.id)}"><div class="bar"><span>${esc(a.name)}</span></div><div class="body"><div class="app"><div class="pad">
     <div class="head">${icon(a)}<div><h2 id="t-${esc(a.id)}" tabindex="-1">${esc(a.name)}</h2><p class="stat">${esc(a.stat)}</p></div></div>
     <p class="tag">${esc(a.tagline)}</p><ul class="facts">${(a.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-    <div class="row"><a class="btn dark" href="${esc(a.playStoreUrl)}">Get it on Google Play</a>${a.privacyPolicyUrl ? `<a class="btn line" href="${esc(a.privacyPolicyUrl)}">Privacy policy</a>` : ""}</div>
+    <div class="row">${a.playStoreUrl ? `<a class="btn dark" href="${esc(a.playStoreUrl)}">Get it on Google Play</a>` : ""}${a.downloadUrl ? `<a class="btn dark" href="${esc(a.downloadUrl)}">${esc(a.downloadLabel || "Download")}</a>` : ""}${a.sourceUrl ? `<a class="btn line" href="${esc(a.sourceUrl)}">View the code</a>` : ""}${/^https?:/.test(a.privacyPolicyUrl || "") ? `<a class="btn line" href="${esc(a.privacyPolicyUrl)}">Privacy policy</a>` : ""}</div>${a.note ? `<p class="fine">${esc(a.note)}</p>` : ""}
     </div><div class="stage" style="background:${esc(a.field || "#cfe9e6")}">${screen(a)}</div></div></div></section>`).join("");
   $$(".icon img").forEach((i) => i.addEventListener("error", () => i.remove()));
   $$(".bar").forEach((b) => b.insertAdjacentHTML("beforeend", `<a class="close" href="#home" aria-label="Close window"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>`));
@@ -87,7 +87,7 @@
     // The contents follow, one after another.
     $$("h2,.stat,.lead,.tag,.card,.facts li,.post,.body .row,.small,.body>.btn", win).slice(0, 16).forEach((el, i) =>
       move(el, [{ opacity: 0, translate: "0 16px" }, { opacity: 1, translate: "0 0" }], { duration: 420, delay: 130 + i * 35, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
-    move($(".phone", win), [{ translate: "0 70px", rotate: "4deg", opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], { duration: 650, delay: 160, easing: "cubic-bezier(.34,1.4,.64,1)", fill: "backwards" });
+    move($(".phone,.mac", win), [{ translate: "0 70px", rotate: "4deg", opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], { duration: 650, delay: 160, easing: "cubic-bezier(.34,1.4,.64,1)", fill: "backwards" });
   }
   function closeWin(win) {
     halt(win);
@@ -207,6 +207,34 @@
       let i = 0;
       const spin = setInterval(() => { if (++i > 6) { clearInterval(spin); land(); } else face((n + i) % 6); }, 95);
     });
+  });
+
+  // ---------- whisperFree demo: hold to "speak", let go to see the words typed ----------
+  const LINES = ["Moving our call to 4 pm. See you there.", "Remember to water the plants this evening.", "This sentence was spoken, not typed."];
+  $$("[data-fn]").forEach((key) => {
+    const box = key.closest(".mac"), out = $("[data-typed]", box), hint = $("[data-hint]", box);
+    let line = 0, typing = 0, held = false;
+    const down = () => {
+      if (held) return;
+      held = true; clearInterval(typing); out.textContent = "";
+      box.classList.add("rec"); hint.textContent = "Listening\u2026 now let go"; buzz(12);
+    };
+    const up = () => {
+      if (!held) return;
+      held = false; box.classList.remove("rec");
+      const text = LINES[line++ % LINES.length];
+      hint.textContent = "Demo with sample text. Hold fn again.";
+      if (calm.matches) { out.textContent = text; return; }
+      let i = 0;
+      typing = setInterval(() => { out.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typing); }, 22);
+    };
+    key.addEventListener("pointerdown", (e) => { e.preventDefault(); key.focus(); down(); });
+    addEventListener("pointerup", up);
+    addEventListener("pointercancel", up);
+    key.addEventListener("contextmenu", (e) => e.preventDefault());
+    key.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); down(); } });
+    key.addEventListener("keyup", up);
+    key.addEventListener("blur", up);
   });
 
   // ---------- clock ----------

@@ -9,6 +9,8 @@
  *   stat      one line under the app name
  *   points    3 or 4 short facts
  *   field     background colour behind the phone
+ *   For apps outside Google Play, use downloadUrl, downloadLabel and
+ *   sourceUrl instead of playStoreUrl. note is optional small print.
  *   demo      leave "" for new apps; the first screenshot is shown instead
  */
 const APPS = [
@@ -30,6 +32,28 @@ const APPS = [
     privacyPolicyUrl: "https://docs.google.com/document/d/16Mwb80eRTjl0hwkqQS-dn995FGvrMTcPkkwD6gHo6bA/edit?usp=sharing",
     field: "#f0b93a",
     demo: "saver"
+  },
+  {
+    id: "whisperfree",
+    name: "whisperFree",
+    shortName: "whisperFree",
+    stat: "Free and open source, for Mac",
+    tagline: "Dictation for your Mac. Hold fn, speak, and let go. Your words appear at your cursor.",
+    points: [
+      "Your voice is turned into text on your Mac, not in the cloud",
+      "No account, and no internet needed to dictate",
+      "Types into the app you're already using",
+      "Made for English speech"
+    ],
+    note: "The first time you open it, macOS will ask you to allow it in System Settings > Privacy & Security, because Apple hasn't notarized it yet.",
+    icon: "whisperfree-icon.png",
+    screenshots: [],
+    downloadUrl: "https://github.com/deepakrathi/whisperFree/releases/latest",
+    downloadLabel: "Download for Mac",
+    sourceUrl: "https://github.com/deepakrathi/whisperFree",
+    privacyPolicyUrl: "index.html#whisperfree",
+    field: "#b9c4ff",
+    demo: "whisper"
   },
   {
     id: "aab-installer",
