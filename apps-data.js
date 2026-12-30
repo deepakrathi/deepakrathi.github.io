@@ -11,6 +11,7 @@
  *   field     background colour behind the phone
  *   For apps outside Google Play, use downloadUrl, downloadLabel and
  *   sourceUrl instead of playStoreUrl. note is optional small print.
+ *   websiteUrl and websiteLabel add a button to the app's own website.
  *   demo      leave "" for new apps; the first screenshot is shown instead
  */
 const APPS = [
@@ -34,24 +35,27 @@ const APPS = [
     demo: "saver"
   },
   {
-    id: "whisperfree",
-    name: "whisperFree",
-    shortName: "whisperFree",
+    id: "uno",
+    name: "Uno",
+    shortName: "Uno",
     stat: "Free, for macOS 14.6 or later",
-    tagline: "Dictation for your Mac. Hold fn, speak, and let go. Your words appear at your cursor.",
+    tagline: "You talk. Your Mac types. Hold fn, speak, and let go, and your words appear at your cursor.",
     points: [
-      "Turns speech into text on your Mac, with no account or internet needed",
+      "Works without internet, and your voice stays on your Mac",
       "Types into the app you're already using",
-      "Say \"Jarvis\" to open apps, websites and folders",
-      "Made for English speech"
+      "Tidies up \"um\" and words you repeat by accident",
+      "Say \"Uno, open Notes\" to open an app",
+      "Understands English"
     ],
-    note: "The first time you open it, macOS will ask you to allow it in System Settings > Privacy & Security, because Apple hasn't notarized it yet.",
-    icon: "whisperfree-icon.png",
+    note: "Uno used to be called whisperFree. The first time you open it, macOS may block it. If it does, go to System Settings > Privacy & Security and click Open Anyway.",
+    icon: "uno-icon.svg",
     screenshots: [],
+    websiteUrl: "https://uno.getuno.workers.dev/",
+    websiteLabel: "Visit Uno's website",
     downloadUrl: "https://github.com/deepakrathi/whisperFree-downloads/releases/latest",
     downloadLabel: "Download for Mac",
-    privacyPolicyUrl: "index.html#whisperfree",
-    field: "#b9c4ff",
+    privacyPolicyUrl: "index.html#uno",
+    field: "#3350e8",
     demo: "whisper"
   },
   {

@@ -20,7 +20,7 @@
     ludo: ["#dc3f38", "#fff", "M24 9a7 7 0 1 1-.1 0zM19 23h10l5 15H14z", "#fff"],
     mala: ["#fff", "#3157e8", petals],
     "mala-pro": ["#fff6ec", "#c4501f", petals],
-    whisper: ["#5262f0", "#fff", "M8 22v4M14 18v12M20 12v24M26 17v14M32 12v24M38 19v10"]
+    whisper: ["#3350e8", "#fff", "M8 22v4M14 18v12M20 12v24M26 17v14M32 12v24M38 19v10"]
   };
   const spare = (a) => {
     const d = drawn[a.demo];
@@ -56,7 +56,7 @@
   $("#app-windows").innerHTML = APPS.map((a) => `<section class="win" id="${esc(a.id)}" aria-labelledby="t-${esc(a.id)}"><div class="bar"><span>${esc(a.name)}</span></div><div class="body"><div class="app"><div class="pad">
     <div class="head">${icon(a)}<div><h2 id="t-${esc(a.id)}" tabindex="-1">${esc(a.name)}</h2><p class="stat">${esc(a.stat)}</p></div></div>
     <p class="tag">${esc(a.tagline)}</p><ul class="facts">${(a.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-    <div class="row">${a.playStoreUrl ? `<a class="btn dark" href="${esc(a.playStoreUrl)}">Get it on Google Play</a>` : ""}${a.downloadUrl ? `<a class="btn dark" href="${esc(a.downloadUrl)}">${esc(a.downloadLabel || "Download")}</a>` : ""}${a.sourceUrl ? `<a class="btn line" href="${esc(a.sourceUrl)}">View the code</a>` : ""}${/^https?:/.test(a.privacyPolicyUrl || "") ? `<a class="btn line" href="${esc(a.privacyPolicyUrl)}">Privacy policy</a>` : ""}</div>${a.note ? `<p class="fine">${esc(a.note)}</p>` : ""}
+    <div class="row">${a.websiteUrl ? `<a class="btn dark" href="${esc(a.websiteUrl)}">${esc(a.websiteLabel || "Visit the website")}</a>` : ""}${a.playStoreUrl ? `<a class="btn dark" href="${esc(a.playStoreUrl)}">Get it on Google Play</a>` : ""}${a.downloadUrl ? `<a class="btn ${a.websiteUrl ? "line" : "dark"}" href="${esc(a.downloadUrl)}">${esc(a.downloadLabel || "Download")}</a>` : ""}${a.sourceUrl ? `<a class="btn line" href="${esc(a.sourceUrl)}">View the code</a>` : ""}${/^https?:/.test(a.privacyPolicyUrl || "") ? `<a class="btn line" href="${esc(a.privacyPolicyUrl)}">Privacy policy</a>` : ""}</div>${a.note ? `<p class="fine">${esc(a.note)}</p>` : ""}
     </div><div class="stage" style="background:${esc(a.field || "#cfe9e6")}">${screen(a)}</div></div></div></section>`).join("");
   $$(".icon img").forEach((i) => i.addEventListener("error", () => i.remove()));
   $$(".bar").forEach((b) => b.insertAdjacentHTML("beforeend", `<a class="close" href="#home" aria-label="Close window"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>`));
@@ -105,6 +105,8 @@
   }
 
   function show() {
+    // Uno used to be called whisperFree, so old links still open its window.
+    if (location.hash === "#whisperfree") history.replaceState(null, "", "#uno");
     const id = decodeURIComponent(location.hash.slice(1));
     const win = wins.find((w) => w.id === id), old = wins.find((w) => w.id === last);
     $$(".dock a").forEach((a) => {
@@ -209,7 +211,7 @@
     });
   });
 
-  // ---------- whisperFree demo: hold to "speak", let go to see the words typed ----------
+  // ---------- Uno demo: hold to "speak", let go to see the words typed ----------
   const LINES = ["Moving our call to 4 pm. See you there.", "Remember to water the plants this evening.", "This sentence was spoken, not typed."];
   $$("[data-fn]").forEach((key) => {
     const box = key.closest(".mac"), out = $("[data-typed]", box), hint = $("[data-hint]", box);
