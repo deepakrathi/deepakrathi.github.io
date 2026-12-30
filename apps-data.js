@@ -37,7 +37,7 @@ const APPS = [
     id: "whisperfree",
     name: "whisperFree",
     shortName: "whisperFree",
-    stat: "Free and open source, for macOS 14.6 or later",
+    stat: "Free, for macOS 14.6 or later",
     tagline: "Dictation for your Mac. Hold fn, speak, and let go. Your words appear at your cursor.",
     points: [
       "Turns speech into text on your Mac, with no account or internet needed",
@@ -48,9 +48,8 @@ const APPS = [
     note: "The first time you open it, macOS will ask you to allow it in System Settings > Privacy & Security, because Apple hasn't notarized it yet.",
     icon: "whisperfree-icon.png",
     screenshots: [],
-    downloadUrl: "https://github.com/deepakrathi/whisperFree/releases/latest",
+    downloadUrl: "https://github.com/deepakrathi/whisperFree-downloads/releases/latest",
     downloadLabel: "Download for Mac",
-    sourceUrl: "https://github.com/deepakrathi/whisperFree",
     privacyPolicyUrl: "index.html#whisperfree",
     field: "#b9c4ff",
     demo: "whisper"
