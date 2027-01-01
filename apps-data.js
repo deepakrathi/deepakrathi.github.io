@@ -50,7 +50,7 @@ const APPS = [
     note: "Uno used to be called whisperFree. The first time you open it, macOS may block it. If it does, go to System Settings > Privacy & Security and click Open Anyway.",
     icon: "uno-icon.svg",
     screenshots: [],
-    websiteUrl: "https://uno.getuno.workers.dev/",
+    websiteUrl: "https://www.getuno.in/",
     websiteLabel: "Visit Uno's website",
     downloadUrl: "https://github.com/deepakrathi/whisperFree-downloads/releases/latest",
     downloadLabel: "Download for Mac",
